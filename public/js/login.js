@@ -35,7 +35,7 @@ form.addEventListener("submit", async (event) => {
 
     message.classList.add("success");
     message.textContent = "Welcome back!";
-    location.assign("/");
+    location.assign("/?welcome=kei");
   } catch {
     message.textContent = "Network error. Please try again.";
     button.disabled = false;
