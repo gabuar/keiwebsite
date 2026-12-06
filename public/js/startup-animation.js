@@ -1,13 +1,6 @@
 function showStartupAnimation() {
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-  try {
-    if (sessionStorage.getItem("kei-startup-animation-v2-shown")) return;
-    sessionStorage.setItem("kei-startup-animation-v2-shown", "true");
-  } catch (error) {
-    console.warn("Could not save the startup animation state.", error);
-  }
-
   const overlay = document.createElement("section");
   overlay.id = "startup-animation";
   overlay.setAttribute("role", "dialog");
