@@ -35,6 +35,6 @@ if (new URLSearchParams(window.location.search).get("welcome") === "kei") {
   window.requestAnimationFrame(() => overlay.classList.add("is-visible"));
   window.setTimeout(() => {
     overlay.classList.add("is-leaving");
-    window.setTimeout(() => overlay.remove(), 500);
-  }, 4000);
+    window.setTimeout(() => overlay.remove(), 400);
+  }, 2200);
 }
