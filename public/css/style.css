@@ -354,3 +354,55 @@ h1, h2, h3 { font-family: "Playfair Display", serif; letter-spacing: -0.03em; li
 .mini.danger:hover { background: #fdeceb; }
 
 @media (max-width: 860px) { .admin-layout { grid-template-columns: 1fr; } }
+
+/* ---------- Startup animation ---------- */
+body.startup-animation-active { overflow: hidden; }
+
+#startup-animation {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  background: #000;
+  opacity: 1;
+  transition: opacity 0.55s ease;
+}
+
+#startup-animation.is-leaving {
+  opacity: 0;
+  pointer-events: none;
+}
+
+#startup-animation iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+#startup-animation .startup-animation-skip {
+  position: absolute;
+  top: max(16px, env(safe-area-inset-top));
+  right: max(16px, env(safe-area-inset-right));
+  padding: 10px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  border-radius: 999px;
+  background: rgba(24, 16, 38, 0.78);
+  color: #fff;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+#startup-animation .startup-animation-skip:hover {
+  background: rgba(45, 28, 68, 0.95);
+}
+
+#startup-animation .startup-animation-skip:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #startup-animation { transition: none; }
+}
