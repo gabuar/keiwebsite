@@ -33,6 +33,7 @@ body {
 
 .flowers {
   position: relative;
+  width: 100vw;
   transform: scale(0.9);
 }
 
@@ -45,7 +46,8 @@ body {
 }
 
 .flower--1 {
-  animation: moving-flower-1 5.4s ease-in-out infinite;
+  left: 49%;
+  animation: moving-flower-1 6.8s ease-in-out -1.2s infinite;
 }
 
 .flower--1 .flower__line {
@@ -78,9 +80,9 @@ body {
 }
 
 .flower--2 {
-  left: 50%;
-  transform: rotate(20deg);
-  animation: moving-flower-2 5.8s ease-in-out infinite;
+  left: 52%;
+  transform: rotate(-18deg);
+  animation: moving-flower-3 7.2s ease-in-out -2.6s infinite;
 }
 
 .flower--2 .flower__line {
@@ -105,9 +107,9 @@ body {
 }
 
 .flower--3 {
-  left: 50%;
-  transform: rotate(-15deg);
-  animation: moving-flower-3 5.6s ease-in-out infinite;
+  left: 14%;
+  transform: rotate(18deg);
+  animation: moving-flower-2 6.4s ease-in-out -1.8s infinite;
 }
 
 .flower--3 .flower__line {
@@ -130,9 +132,536 @@ body {
   animation: blooming-leaf-left var(--fl-speed) 1.9s backwards;
 }
 
+.flower--4 {
+  left: 16%;
+  transform: rotate(2deg);
+  animation: moving-flower-1 8s ease-in-out -4.5s infinite;
+}
+
+.flower--4 .flower__line {
+  height: 48vmin;
+  animation-delay: 1.2s;
+}
+
+.flower--5 {
+  left: 49.5%;
+  transform: rotate(18deg);
+  animation: moving-flower-2 9.1s ease-in-out -3.1s infinite;
+}
+
+.flower--5 .flower__line {
+  height: 44vmin;
+  animation-delay: 1.5s;
+}
+
+.flower--6 {
+  left: 14%;
+  transform: rotate(-18deg);
+  animation: moving-flower-3 6.8s ease-in-out -0.8s infinite;
+}
+
+.flower--6 .flower__line {
+  height: 42vmin;
+  animation-delay: 1.4s;
+}
+
+.flower--7 {
+  left: 83%;
+  transform: rotate(-18deg);
+  animation: moving-flower-3 7.5s ease-in-out -2.9s infinite;
+}
+
+.flower--7 .flower__line {
+  height: 50vmin;
+  animation-delay: 1.6s;
+}
+
+.flower--8 {
+  left: 83%;
+  transform: rotate(2deg);
+  animation: moving-flower-1 8.8s ease-in-out -5.1s infinite;
+}
+
+.flower--8 .flower__line {
+  height: 38vmin;
+  animation-delay: 1.8s;
+}
+
+.flower--9 {
+  left: 83.5%;
+  transform: rotate(18deg);
+  animation: moving-flower-2 6.9s ease-in-out -3.7s infinite;
+}
+
+.flower--9 .flower__line {
+  height: 45vmin;
+  animation-delay: 2s;
+}
+
+.flower--10 {
+  left: 15%;
+  transform: rotate(-12deg);
+  animation: moving-flower-1 7.6s ease-in-out -2.2s infinite;
+}
+
+.flower--10 .flower__line {
+  height: 36vmin;
+  animation-delay: 2.1s;
+}
+
+.flower--11 {
+  left: 18.5%;
+  transform: rotate(12deg);
+  animation: moving-flower-2 8.2s ease-in-out -3.4s infinite;
+}
+
+.flower--11 .flower__line {
+  height: 40vmin;
+  animation-delay: 2.2s;
+}
+
+.flower--12 {
+  left: 48%;
+  transform: rotate(-12deg);
+  animation: moving-flower-3 7.4s ease-in-out -1.6s infinite;
+}
+
+.flower--12 .flower__line {
+  height: 34vmin;
+  animation-delay: 2.3s;
+}
+
+.flower--13 {
+  left: 55%;
+  transform: rotate(12deg);
+  animation: moving-flower-1 8.3s ease-in-out -4.1s infinite;
+}
+
+.flower--13 .flower__line {
+  height: 38vmin;
+  animation-delay: 2.4s;
+}
+
+.flower--14 {
+  left: 80%;
+  transform: rotate(-12deg);
+  animation: moving-flower-2 7.1s ease-in-out -2.7s infinite;
+}
+
+.flower--14 .flower__line {
+  height: 35vmin;
+  animation-delay: 2.5s;
+}
+
+.flower--15 {
+  left: 87%;
+  transform: rotate(12deg);
+  animation: moving-flower-3 8s ease-in-out -3.8s infinite;
+}
+
+.flower--15 .flower__line {
+  height: 39vmin;
+  animation-delay: 2.6s;
+}
+
+.flower--16 {
+  left: 36%;
+  transform: rotate(-8deg);
+  animation: moving-flower-1 7.8s ease-in-out -2.9s infinite;
+}
+
+.flower--16 .flower__line {
+  height: 44vmin;
+  animation-delay: 2.7s;
+}
+
+.flower--17 {
+  left: 63%;
+  transform: rotate(8deg);
+  animation: moving-flower-2 8.4s ease-in-out -3.2s infinite;
+}
+
+.flower--17 .flower__line {
+  height: 42vmin;
+  animation-delay: 2.8s;
+}
+
+.flower--18 {
+  left: 0;
+  animation: moving-flower-1 7.2s ease-in-out -1.9s infinite;
+}
+
+.flower--18 .flower__line {
+  height: 34vmin;
+  animation-delay: 2.9s;
+}
+
+.flower--19 {
+  left: 22%;
+  transform: rotate(-10deg);
+  animation: moving-flower-2 8.1s ease-in-out -3.1s infinite;
+}
+
+.flower--19 .flower__line {
+  height: 44vmin;
+  animation-delay: 3s;
+}
+
+.flower--20 {
+  left: 40%;
+  transform: rotate(10deg);
+  animation: moving-flower-3 7.5s ease-in-out -2.4s infinite;
+}
+
+.flower--20 .flower__line {
+  height: 36vmin;
+  animation-delay: 3.1s;
+}
+
+.flower--21 {
+  left: 60%;
+  transform: rotate(-10deg);
+  animation: moving-flower-1 8.5s ease-in-out -4.2s infinite;
+}
+
+.flower--21 .flower__line {
+  height: 41vmin;
+  animation-delay: 3.2s;
+}
+
+.flower--22 {
+  left: 72%;
+  transform: rotate(10deg);
+  animation: moving-flower-2 7.7s ease-in-out -2.8s infinite;
+}
+
+.flower--22 .flower__line {
+  height: 35vmin;
+  animation-delay: 3.3s;
+}
+
+.flower--23 {
+  left: 105%;
+  animation: moving-flower-3 8.3s ease-in-out -3.6s infinite;
+}
+
+.flower--23 .flower__line {
+  height: 38vmin;
+  animation-delay: 3.4s;
+}
+
+.flower--1 {
+  --petal-scale: 1.12;
+  --petal-width-scale: 1.12;
+  --petal-height-scale: 1.08;
+  --petal-shape: 51% 49% 47% 53% / 44% 45% 55% 69%;
+  --petal-shadow: #5b21b6;
+  --petal-highlight: #c4b5fd;
+}
+
+.flower--2 {
+  --petal-scale: 0.84;
+  --petal-width-scale: 0.82;
+  --petal-height-scale: 0.95;
+  --petal-shape: 56% 44% 50% 50% / 48% 42% 58% 62%;
+  --petal-shadow: #6d28d9;
+  --petal-highlight: #f5d0fe;
+}
+
+.flower--3 {
+  --petal-scale: 1.16;
+  --petal-width-scale: 1.2;
+  --petal-height-scale: 1.12;
+  --petal-shape: 47% 53% 54% 46% / 40% 48% 52% 70%;
+  --petal-shadow: #6d28d9;
+  --petal-highlight: #ddd6fe;
+}
+
+.flower--4 {
+  --petal-scale: 0.82;
+  --petal-width-scale: 0.86;
+  --petal-height-scale: 0.82;
+  --petal-shape: 53% 47% 42% 58% / 50% 38% 62% 66%;
+  --petal-shadow: #581c87;
+  --petal-highlight: #c4b5fd;
+}
+
+.flower--5 {
+  --petal-scale: 1.08;
+  --petal-width-scale: 1.14;
+  --petal-height-scale: 0.96;
+  --petal-shape: 45% 55% 49% 51% / 44% 52% 48% 64%;
+  --petal-shadow: #7e22ce;
+  --petal-highlight: #f3e8ff;
+}
+
+.flower--6 {
+  --petal-scale: 0.9;
+  --petal-width-scale: 0.9;
+  --petal-height-scale: 1.2;
+  --petal-shape: 56% 44% 50% 50% / 48% 42% 58% 62%;
+  --petal-shadow: #9333ea;
+  --petal-highlight: #d8b4fe;
+}
+
+.flower--7 {
+  --petal-scale: 1.14;
+  --petal-width-scale: 1.08;
+  --petal-height-scale: 1.15;
+  --petal-shape: 47% 53% 54% 46% / 40% 48% 52% 70%;
+  --petal-shadow: #5b21b6;
+  --petal-highlight: #c4b5fd;
+}
+
+.flower--8 {
+  --petal-scale: 0.8;
+  --petal-width-scale: 0.82;
+  --petal-height-scale: 0.9;
+  --petal-shape: 53% 47% 42% 58% / 50% 38% 62% 66%;
+  --petal-shadow: #7e22ce;
+  --petal-highlight: #f5d0fe;
+}
+
+.flower--9 {
+  --petal-scale: 1.1;
+  --petal-width-scale: 1.18;
+  --petal-height-scale: 1.08;
+  --petal-shape: 45% 55% 49% 51% / 44% 52% 48% 64%;
+  --petal-shadow: #581c87;
+  --petal-highlight: #ddd6fe;
+}
+
+.flower--10 {
+  --petal-scale: 0.82;
+  --petal-width-scale: 0.86;
+  --petal-height-scale: 0.82;
+  --petal-shape: 51% 49% 47% 53% / 44% 45% 55% 69%;
+  --petal-shadow: #9333ea;
+  --petal-highlight: #c4b5fd;
+}
+
+.flower--11 {
+  --petal-scale: 1.12;
+  --petal-width-scale: 1.16;
+  --petal-height-scale: 1.2;
+  --petal-shape: 56% 44% 50% 50% / 48% 42% 58% 62%;
+  --petal-shadow: #6d28d9;
+  --petal-highlight: #d8b4fe;
+}
+
+.flower--12 {
+  --petal-scale: 0.9;
+  --petal-width-scale: 0.92;
+  --petal-height-scale: 0.88;
+  --petal-shape: 47% 53% 54% 46% / 40% 48% 52% 70%;
+  --petal-shadow: #581c87;
+  --petal-highlight: #e9d5ff;
+}
+
+.flower--13 {
+  --petal-scale: 1.18;
+  --petal-width-scale: 1.2;
+  --petal-height-scale: 1.1;
+  --petal-shape: 53% 47% 42% 58% / 50% 38% 62% 66%;
+  --petal-shadow: #7e22ce;
+  --petal-highlight: #d8b4fe;
+}
+
+.flower--14 {
+  --petal-scale: 0.82;
+  --petal-width-scale: 0.84;
+  --petal-height-scale: 1.12;
+  --petal-shape: 45% 55% 49% 51% / 44% 52% 48% 64%;
+  --petal-shadow: #6d28d9;
+  --petal-highlight: #f3e8ff;
+}
+
+.flower--15 {
+  --petal-scale: 1.1;
+  --petal-width-scale: 1.12;
+  --petal-height-scale: 0.88;
+  --petal-shape: 51% 49% 47% 53% / 44% 45% 55% 69%;
+  --petal-shadow: #581c87;
+  --petal-highlight: #c4b5fd;
+}
+
+.flower--16 {
+  --petal-scale: 0.86;
+  --petal-width-scale: 0.9;
+  --petal-height-scale: 1.18;
+  --petal-shape: 56% 44% 50% 50% / 48% 42% 58% 62%;
+  --petal-shadow: #7e22ce;
+  --petal-highlight: #f5d0fe;
+}
+
+.flower--17 {
+  --petal-scale: 1.16;
+  --petal-width-scale: 1.2;
+  --petal-height-scale: 1.12;
+  --petal-shape: 47% 53% 54% 46% / 40% 48% 52% 70%;
+  --petal-shadow: #5b21b6;
+  --petal-highlight: #ddd6fe;
+}
+
+.flower--18 {
+  --petal-scale: 0.82;
+  --petal-width-scale: 0.82;
+  --petal-height-scale: 0.9;
+  --petal-shape: 53% 47% 42% 58% / 50% 38% 62% 66%;
+  --petal-shadow: #9333ea;
+  --petal-highlight: #c4b5fd;
+}
+
+.flower--19 {
+  --petal-scale: 1.14;
+  --petal-width-scale: 1.14;
+  --petal-height-scale: 1.2;
+  --petal-shape: 45% 55% 49% 51% / 44% 52% 48% 64%;
+  --petal-shadow: #581c87;
+  --petal-highlight: #d8b4fe;
+}
+
+.flower--20 {
+  --petal-scale: 0.82;
+  --petal-width-scale: 0.86;
+  --petal-height-scale: 0.84;
+  --petal-shape: 51% 49% 47% 53% / 44% 45% 55% 69%;
+  --petal-shadow: #7e22ce;
+  --petal-highlight: #f3e8ff;
+}
+
+.flower--21 {
+  --petal-scale: 1.1;
+  --petal-width-scale: 1.16;
+  --petal-height-scale: 0.98;
+  --petal-shape: 56% 44% 50% 50% / 48% 42% 58% 62%;
+  --petal-shadow: #6d28d9;
+  --petal-highlight: #f5d0fe;
+}
+
+.flower--22 {
+  --petal-scale: 0.9;
+  --petal-width-scale: 0.92;
+  --petal-height-scale: 1.12;
+  --petal-shape: 47% 53% 54% 46% / 40% 48% 52% 70%;
+  --petal-shadow: #9333ea;
+  --petal-highlight: #d8b4fe;
+}
+
+.flower--23 {
+  --petal-scale: 1.16;
+  --petal-width-scale: 1.22;
+  --petal-height-scale: 1.04;
+  --petal-shape: 53% 47% 42% 58% / 50% 38% 62% 66%;
+  --petal-shadow: #5b21b6;
+  --petal-highlight: #ddd6fe;
+}
+
 .flower__leafs {
   position: relative;
   animation: blooming-flower 1.5s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+
+.flower__leafs::before {
+  content: "";
+  display: var(--extra-petal-display, none);
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: calc(8vmin * var(--extra-petal-width, 0.9));
+  height: calc(11vmin * var(--extra-petal-height, 0.9));
+  border-radius: var(--extra-petal-shape, var(--petal-shape, 51% 49% 47% 53% / 44% 45% 55% 69%));
+  background-image: linear-gradient(to top, var(--petal-shadow, #9333ea), var(--petal-highlight, #e9d5ff));
+  opacity: 0.82;
+  transform-origin: bottom center;
+  --petal-transform: translate(-50%, 2%) rotate(var(--extra-petal-angle, 0deg)) rotateX(32deg);
+  transform: var(--petal-transform);
+  animation: flower-petal-open 1.25s cubic-bezier(0.2, 0.8, 0.2, 1) calc(var(--bloom-delay, 2s) + 0.04s) both;
+  z-index: 0;
+}
+
+.flower--1 .flower__leafs {
+  --extra-petal-display: block;
+  --extra-petal-angle: -16deg;
+  --extra-petal-width: 1.05;
+  --extra-petal-height: 0.98;
+}
+
+.flower--3 .flower__leafs {
+  --extra-petal-display: block;
+  --extra-petal-angle: 21deg;
+  --extra-petal-width: 0.82;
+  --extra-petal-height: 1.08;
+}
+
+.flower--5 .flower__leafs {
+  --extra-petal-display: block;
+  --extra-petal-angle: -28deg;
+  --extra-petal-width: 0.92;
+  --extra-petal-height: 0.78;
+}
+
+.flower--7 .flower__leafs {
+  --extra-petal-display: block;
+  --extra-petal-angle: 10deg;
+  --extra-petal-width: 1.14;
+  --extra-petal-height: 0.92;
+}
+
+.flower--9 .flower__leafs {
+  --extra-petal-display: block;
+  --extra-petal-angle: -8deg;
+  --extra-petal-width: 0.76;
+  --extra-petal-height: 1.15;
+}
+
+.flower--11 .flower__leafs {
+  --extra-petal-display: block;
+  --extra-petal-angle: 32deg;
+  --extra-petal-width: 1.05;
+  --extra-petal-height: 0.82;
+}
+
+.flower--13 .flower__leafs {
+  --extra-petal-display: block;
+  --extra-petal-angle: -21deg;
+  --extra-petal-width: 1.18;
+  --extra-petal-height: 0.95;
+}
+
+.flower--15 .flower__leafs {
+  --extra-petal-display: block;
+  --extra-petal-angle: 16deg;
+  --extra-petal-width: 0.84;
+  --extra-petal-height: 1.18;
+}
+
+.flower--17 .flower__leafs {
+  --extra-petal-display: block;
+  --extra-petal-angle: -30deg;
+  --extra-petal-width: 1.08;
+  --extra-petal-height: 1.02;
+}
+
+.flower--19 .flower__leafs {
+  --extra-petal-display: block;
+  --extra-petal-angle: 25deg;
+  --extra-petal-width: 0.9;
+  --extra-petal-height: 0.86;
+}
+
+.flower--21 .flower__leafs {
+  --extra-petal-display: block;
+  --extra-petal-angle: -12deg;
+  --extra-petal-width: 1.16;
+  --extra-petal-height: 0.9;
+}
+
+.flower--23 .flower__leafs {
+  --extra-petal-display: block;
+  --extra-petal-angle: 28deg;
+  --extra-petal-width: 0.95;
+  --extra-petal-height: 1.14;
 }
 
 .flower__leafs--1 {
@@ -150,6 +679,106 @@ body {
   animation-delay: 4.4s;
 }
 
+.flower__leafs--4 {
+  --bloom-delay: 4.8s;
+  animation-delay: 4.8s;
+}
+
+.flower__leafs--5 {
+  --bloom-delay: 5.2s;
+  animation-delay: 5.2s;
+}
+
+.flower__leafs--6 {
+  --bloom-delay: 5.6s;
+  animation-delay: 5.6s;
+}
+
+.flower__leafs--7 {
+  --bloom-delay: 6s;
+  animation-delay: 6s;
+}
+
+.flower__leafs--8 {
+  --bloom-delay: 6.4s;
+  animation-delay: 6.4s;
+}
+
+.flower__leafs--9 {
+  --bloom-delay: 6.8s;
+  animation-delay: 6.8s;
+}
+
+.flower__leafs--10 {
+  --bloom-delay: 7.2s;
+  animation-delay: 7.2s;
+}
+
+.flower__leafs--11 {
+  --bloom-delay: 7.6s;
+  animation-delay: 7.6s;
+}
+
+.flower__leafs--12 {
+  --bloom-delay: 8s;
+  animation-delay: 8s;
+}
+
+.flower__leafs--13 {
+  --bloom-delay: 8.4s;
+  animation-delay: 8.4s;
+}
+
+.flower__leafs--14 {
+  --bloom-delay: 8.8s;
+  animation-delay: 8.8s;
+}
+
+.flower__leafs--15 {
+  --bloom-delay: 9.2s;
+  animation-delay: 9.2s;
+}
+
+.flower__leafs--16 {
+  --bloom-delay: 9.6s;
+  animation-delay: 9.6s;
+}
+
+.flower__leafs--17 {
+  --bloom-delay: 10s;
+  animation-delay: 10s;
+}
+
+.flower__leafs--18 {
+  --bloom-delay: 8.4s;
+  animation-delay: 8.4s;
+}
+
+.flower__leafs--19 {
+  --bloom-delay: 8.8s;
+  animation-delay: 8.8s;
+}
+
+.flower__leafs--20 {
+  --bloom-delay: 9.2s;
+  animation-delay: 9.2s;
+}
+
+.flower__leafs--21 {
+  --bloom-delay: 9.6s;
+  animation-delay: 9.6s;
+}
+
+.flower__leafs--22 {
+  --bloom-delay: 10s;
+  animation-delay: 10s;
+}
+
+.flower__leafs--23 {
+  --bloom-delay: 10.4s;
+  animation-delay: 10.4s;
+}
+
 .flower__leafs::after {
   content: "";
   position: absolute;
@@ -158,7 +787,7 @@ body {
   transform: translate(-50%, -100%);
   width: 8vmin;
   height: 8vmin;
-  background-color: #c084fc;
+  background-color: var(--petal-highlight, #c084fc);
   filter: blur(10vmin);
 }
 
@@ -166,11 +795,11 @@ body {
   position: absolute;
   bottom: 0;
   left: 50%;
-  width: 8vmin;
-  height: 11vmin;
-  border-radius: 51% 49% 47% 53%/44% 45% 55% 69%;
-  background-color: #c084fc;
-  background-image: linear-gradient(to top, #9333ea, #e9d5ff);
+  width: calc(8vmin * var(--petal-width-scale, var(--petal-scale, 1)));
+  height: calc(11vmin * var(--petal-height-scale, var(--petal-scale, 1)));
+  border-radius: var(--petal-shape, 51% 49% 47% 53% / 44% 45% 55% 69%);
+  background-color: var(--petal-highlight, #c084fc);
+  background-image: linear-gradient(to top, var(--petal-shadow, #9333ea), var(--petal-highlight, #e9d5ff));
   transform-origin: bottom center;
   opacity: 0.9;
   box-shadow: inset 0 0 2vmin rgba(255, 255, 255, 0.4);
@@ -198,12 +827,12 @@ body {
 .flower__leaf--4 {
   --petal-transform: translate(0%, 18%) rotateX(70deg) rotate(-43deg);
   --petal-stagger: 0.32s;
-  width: 8vmin;
-  height: 8vmin;
+  width: calc(8vmin * var(--petal-width-scale, var(--petal-scale, 1)));
+  height: calc(8vmin * var(--petal-height-scale, var(--petal-scale, 1)));
   transform-origin: bottom left;
   border-radius: 4vmin 10vmin 4vmin 4vmin;
   transform: translate(0%, 18%) rotateX(70deg) rotate(-43deg);
-  background-image: linear-gradient(to top, rgba(168, 85, 247, 0.4), #d8b4fe);
+  background-image: linear-gradient(to top, rgba(168, 85, 247, 0.4), var(--petal-highlight, #d8b4fe));
   z-index: 1;
   opacity: 0.8;
   -webkit-transform: translate(0%, 18%) rotateX(70deg) rotate(-43deg);
@@ -214,10 +843,10 @@ body {
 
 .flower__white-circle {
   position: absolute;
-  left: -1.9vmin;
-  top: -2.7vmin;
-  width: 4vmin;
-  height: 4vmin;
+  left: calc(-1.9vmin * var(--petal-scale, 1));
+  top: calc(-2.7vmin * var(--petal-scale, 1));
+  width: calc(4vmin * var(--petal-scale, 1));
+  height: calc(4vmin * var(--petal-scale, 1));
   border-radius: 50%;
   background: radial-gradient(circle at 38% 30%, #f5d0fe, #c084fc 48%, #7e22ce 86%);
   box-shadow: 0 0 1.8vmin rgba(192, 132, 252, 0.72), inset 0 0 0.8vmin rgba(255, 255, 255, 0.5);
@@ -371,16 +1000,89 @@ body {
 }
 
 .flower__grass--1 {
-  animation: moving-grass 2s linear infinite;
+  left: 20%;
+  animation: moving-grass 2s ease-in-out infinite;
 }
 
 .flower__grass--2 {
-  left: 2vmin;
+  left: 13%;
   bottom: 10vmin;
   transform: scale(0.5) rotate(75deg) rotateX(10deg) rotateY(-200deg);
   opacity: 0.8;
   z-index: 0;
-  animation: moving-grass--2 1.5s linear infinite;
+  animation: moving-grass--2 1.5s ease-in-out infinite;
+}
+
+.flower__grass--3 {
+  left: 50%;
+  bottom: 12vmin;
+  animation: moving-grass 2.6s ease-in-out -1.2s infinite;
+}
+
+.flower__grass--4 {
+  left: 50%;
+  bottom: 10vmin;
+  transform: scale(0.5) rotate(75deg) rotateX(10deg) rotateY(-200deg);
+  opacity: 0.8;
+  z-index: 0;
+  animation: moving-grass--2 1.8s ease-in-out -0.5s infinite;
+}
+
+.flower__grass--5 {
+  left: 85%;
+  bottom: 12vmin;
+  animation: moving-grass 3.1s ease-in-out -1.8s infinite;
+}
+
+.flower__grass--6 {
+  left: 60%;
+  bottom: 10vmin;
+  transform: scale(0.5) rotate(75deg) rotateX(10deg) rotateY(-200deg);
+  opacity: 0.8;
+  z-index: 0;
+  animation: moving-grass--2 1.8s ease-in-out -1s infinite;
+}
+
+.flower__grass--7 {
+  left: 83%;
+  bottom: 10vmin;
+  transform: scale(0.5) rotate(75deg) rotateX(10deg) rotateY(-200deg);
+  opacity: 0.8;
+  z-index: 0;
+  animation: moving-grass--2 1.6s ease-in-out -0.8s infinite;
+}
+
+.flower__grass--8 {
+  left: 35%;
+  animation: moving-grass 3.4s ease-in-out -0.9s infinite;
+}
+
+.flower__grass--9 {
+  left: 44%;
+  bottom: 10vmin;
+  transform: scale(0.5) rotate(75deg) rotateX(10deg) rotateY(-200deg);
+  opacity: 0.72;
+  z-index: 0;
+  animation: moving-grass--2 2.3s ease-in-out -0.6s infinite;
+}
+
+.flower__grass--10 {
+  left: 72%;
+  animation: moving-grass 2.8s ease-in-out -1.4s infinite;
+}
+
+.flower__grass--11 {
+  left: 96%;
+  bottom: 10vmin;
+  transform: scale(0.5) rotate(75deg) rotateX(10deg) rotateY(-200deg);
+  opacity: 0.72;
+  z-index: 0;
+  animation: moving-grass--2 2.7s ease-in-out -1.3s infinite;
+}
+
+.flower__grass--12 {
+  left: 5%;
+  animation: moving-grass 3.7s ease-in-out -2.1s infinite;
 }
 
 .flower__grass--top {
@@ -1139,11 +1841,19 @@ body {
 
   0%,
   100% {
-    transform: rotate(2deg);
+    transform: rotate(4deg) translateY(0);
+  }
+
+  25% {
+    transform: rotate(2deg) translateY(-0.3vmin);
   }
 
   50% {
-    transform: rotate(-2deg);
+    transform: rotate(-4deg) translateY(-0.7vmin);
+  }
+
+  75% {
+    transform: rotate(-2deg) translateY(-0.2vmin);
   }
 }
 
@@ -1151,11 +1861,19 @@ body {
 
   0%,
   100% {
-    transform: rotate(18deg);
+    transform: rotate(18deg) translateY(0);
+  }
+
+  25% {
+    transform: rotate(16deg) translateY(-0.3vmin);
   }
 
   50% {
-    transform: rotate(14deg);
+    transform: rotate(12deg) translateY(-0.8vmin);
+  }
+
+  75% {
+    transform: rotate(15deg) translateY(-0.2vmin);
   }
 }
 
@@ -1163,11 +1881,59 @@ body {
 
   0%,
   100% {
-    transform: rotate(-18deg);
+    transform: rotate(-18deg) translateY(0);
+  }
+
+  25% {
+    transform: rotate(-15deg) translateY(-0.25vmin);
   }
 
   50% {
-    transform: rotate(-20deg) rotateY(-10deg);
+    transform: rotate(-22deg) rotateY(-10deg) translateY(-0.7vmin);
+  }
+
+  75% {
+    transform: rotate(-19deg) translateY(-0.2vmin);
+  }
+}
+
+@keyframes moving-flower-4 {
+
+  0%,
+  100% {
+    transform: rotate(5deg) translateY(0);
+  }
+
+  25% {
+    transform: rotate(3deg) translateY(-0.3vmin);
+  }
+
+  50% {
+    transform: rotate(-3deg) translateY(-0.7vmin);
+  }
+
+  75% {
+    transform: rotate(-1deg) translateY(-0.2vmin);
+  }
+}
+
+@keyframes moving-flower-5 {
+
+  0%,
+  100% {
+    transform: rotate(-5deg) translateY(0);
+  }
+
+  25% {
+    transform: rotate(-3deg) translateY(-0.3vmin);
+  }
+
+  50% {
+    transform: rotate(4deg) translateY(-0.7vmin);
+  }
+
+  75% {
+    transform: rotate(2deg) translateY(-0.2vmin);
   }
 }
 
@@ -1233,8 +1999,16 @@ body {
     transform: rotate(-48deg) rotateY(40deg);
   }
 
+  25% {
+    transform: rotate(-45deg) rotateY(40deg) translateY(-0.2vmin);
+  }
+
   50% {
-    transform: rotate(-50deg) rotateY(40deg);
+    transform: rotate(-51deg) rotateY(40deg) translateY(-0.5vmin);
+  }
+
+  75% {
+    transform: rotate(-47deg) rotateY(40deg) translateY(-0.1vmin);
   }
 }
 
@@ -1245,8 +2019,16 @@ body {
     transform: scale(0.5) rotate(75deg) rotateX(10deg) rotateY(-200deg);
   }
 
+  25% {
+    transform: scale(0.5) rotate(73deg) rotateX(10deg) rotateY(-200deg);
+  }
+
   50% {
-    transform: scale(0.5) rotate(79deg) rotateX(10deg) rotateY(-200deg);
+    transform: scale(0.5) rotate(80deg) rotateX(10deg) rotateY(-200deg) translateY(-0.2vmin);
+  }
+
+  75% {
+    transform: scale(0.5) rotate(76deg) rotateX(10deg) rotateY(-200deg);
   }
 }
 
