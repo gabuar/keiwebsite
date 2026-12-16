@@ -10,6 +10,7 @@ const { pageAuth, pageAdmin } = require("./src/middleware/auth");
 const Photo = require("./src/models/Photo");
 const Letter = require("./src/models/Letter");
 const Favorite = require("./src/models/Favorite");
+const HomeUpdate = require("./src/models/HomeUpdate");
 const dns = require('node:dns');
 dns.setServers(['8.8.8.8', '1.1.1.1']);
 
@@ -35,27 +36,19 @@ app.use(cookieParser());
 app.use("/api/auth", require("./src/routes/auth"));
 
 app.use("/api/photos/upload", require("./src/routes/upload"));
-app.use("/api/photos", crud(Photo));
+app.use("/api/photos", crud(Photo, { section: "gallery" }));
 app.use("/api/music", require("./src/routes/music"));
-
 app.use("/api/favorites", crud(Favorite, {
-  sort: { category: 1, name: 1 }
+  sort: { category: 1, name: 1 },
+  section: "favorites",
 }));
-
-// API
-// API
-app.use("/api/auth", require("./src/routes/auth"));
-
-// Cloudinary upload route
-app.use("/api/photos/upload", require("./src/routes/upload"));
-
-// Existing CRUD routes
-app.use("/api/photos", crud(Photo));
-app.use("/api/favorites", crud(Favorite, { sort: { category: 1, name: 1 } }));
 app.use("/api/letters", crud(Letter, {
   sort: { publishAt: -1 },
   filter: (req) => (req.role === "admin" ? {} : { publishAt: { $lte: new Date() } }),
+  section: "letters",
 }));
+app.use("/api/home-updates", crud(HomeUpdate, { section: "home" }));
+app.use("/api/notifications", require("./src/routes/notifications"));
 
 // Private pages
 const page = (file) => (req, res) => res.sendFile(path.join(__dirname, "views", file));

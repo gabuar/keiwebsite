@@ -3,6 +3,7 @@ const multer = require("multer");
 const cloudinary = require("../config/cloudinary");
 const Photo = require("../models/Photo");
 const { requireAuth, requireAdmin } = require("../middleware/auth");
+const createNotification = require("../utils/createNotification");
 
 const router = express.Router();
 
@@ -51,6 +52,7 @@ router.post(
         imageUrl: result.secure_url,
         publicId: result.public_id
       });
+      await createNotification("gallery", "added", photo.title);
 
       res.status(201).json({
         message: "Photo uploaded successfully",

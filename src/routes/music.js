@@ -5,6 +5,7 @@ const cloudinary = require("../config/cloudinary");
 const Music = require("../models/Music");
 const getLinkedSource = require("../utils/musicSource");
 const { requireAuth, requireAdmin } = require("../middleware/auth");
+const createNotification = require("../utils/createNotification");
 
 const router = express.Router();
 const maxAudioSize = 30 * 1024 * 1024;
@@ -78,6 +79,7 @@ router.post("/", requireAdmin, async (req, res) => {
   }
 
   const track = await Music.create({ title, artist, description, sourceUrl, ...source });
+  await createNotification("music", "added", track.title);
   res.status(201).json(track);
 });
 
@@ -93,9 +95,10 @@ router.post("/upload", requireAdmin, parseAudio, async (req, res, next) => {
   }
 
   let uploaded;
+  let track;
   try {
     uploaded = await uploadToCloudinary(req.file);
-    const track = await Music.create({
+    track = await Music.create({
       title,
       artist,
       description,
@@ -103,7 +106,6 @@ router.post("/upload", requireAdmin, parseAudio, async (req, res, next) => {
       audioUrl: uploaded.secure_url,
       publicId: uploaded.public_id,
     });
-    res.status(201).json(track);
   } catch (error) {
     if (uploaded && uploaded.public_id) {
       try {
@@ -112,8 +114,11 @@ router.post("/upload", requireAdmin, parseAudio, async (req, res, next) => {
         return next(new AggregateError([error, cleanupError], "Could not save the track or clean up its uploaded audio."));
       }
     }
-    next(error);
+    return next(error);
   }
+
+  await createNotification("music", "added", track.title);
+  res.status(201).json(track);
 });
 
 router.put("/:id", requireAdmin, async (req, res) => {
@@ -128,6 +133,7 @@ router.put("/:id", requireAdmin, async (req, res) => {
     runValidators: true,
   });
   if (!track) return res.sendStatus(404);
+  await createNotification("music", "updated", track.title);
   res.json(track);
 });
 
@@ -145,6 +151,7 @@ router.delete("/:id", requireAdmin, async (req, res) => {
   }
 
   await track.deleteOne();
+  await createNotification("music", "removed", track.title);
   res.json({ message: "Deleted" });
 });
 

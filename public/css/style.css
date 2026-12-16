@@ -95,6 +95,56 @@ h1, h2, h3 { font-family: "Playfair Display", serif; letter-spacing: -0.03em; li
 .nav-links a:hover, .nav-links button:hover { color: var(--accent); }
 .nav-links a.active { color: var(--ink); }
 
+/* ---------- Viewer notifications ---------- */
+.notifications {
+  display: grid;
+  gap: 10px;
+  max-width: 1052px;
+  margin: 0 auto 8px;
+  padding: 0 24px;
+}
+.notifications[hidden] { display: none; }
+.notification {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 18px;
+  border: 1px solid #d5c2fa;
+  border-left: 4px solid var(--accent);
+  border-radius: 12px;
+  background: linear-gradient(110deg, #fff, #f8f3ff);
+  box-shadow: 0 6px 18px rgba(60, 25, 110, 0.08);
+}
+.notification-content { min-width: 0; flex: 1; }
+.notification-kicker {
+  color: var(--accent);
+  font-size: 0.73rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.notification-content strong { display: block; overflow-wrap: anywhere; }
+.notification-dismiss {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: #fff;
+  color: var(--muted);
+  font: inherit;
+  font-size: 1.3rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.notification-dismiss:hover { color: var(--accent); background: var(--soft); }
+.notification-dismiss:focus-visible { outline: 3px solid var(--ring); outline-offset: 2px; }
+.notification-dismiss:disabled { opacity: 0.55; cursor: wait; }
+.notification-error, .notification-load-error { color: #b3261e; }
+.notification-error:empty { display: none; }
+
 /* ---------- Home ---------- */
 .hero { padding: 70px 0 50px; max-width: 640px; }
 .hero h1 { font-size: clamp(2.8rem, 6vw, 4.6rem); }
@@ -119,6 +169,18 @@ h1, h2, h3 { font-family: "Playfair Display", serif; letter-spacing: -0.03em; li
 .tile:hover { transform: translateY(-3px); box-shadow: 0 14px 30px var(--shadow); }
 .tile h3 { font-size: 1.5rem; margin-bottom: 6px; }
 .tile p { color: var(--muted); font-size: 0.92rem; }
+
+.home-updates { margin: 0 0 30px; }
+.home-update-list { display: grid; gap: 14px; }
+.home-update {
+  padding: 20px 24px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: linear-gradient(110deg, #fff, #f8f3ff);
+}
+.home-update h2 { font-size: 1.35rem; }
+.home-update p { margin-top: 8px; white-space: pre-wrap; }
+.home-update time { display: block; margin-top: 10px; color: var(--muted); font-size: 0.82rem; }
 
 /* ---------- Gallery ---------- */
 .photo-grid { columns: 3 260px; column-gap: 18px; }

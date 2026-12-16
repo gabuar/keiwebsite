@@ -1,12 +1,21 @@
 const sections = {
- photos: {
-  label: "Photos",
-  fields: [
-    { name: "title", label: "Title", type: "text", required: true },
-    { name: "caption", label: "Caption", type: "text" },
-  ],
-  sub: (x) => x.caption || "",
-},
+  home: {
+    label: "Home updates",
+    endpoint: "/home-updates",
+    fields: [
+      { name: "title", label: "Title", type: "text", required: true },
+      { name: "body", label: "Update", type: "textarea", rows: "5", required: true },
+    ],
+    sub: (x) => x.body,
+  },
+  photos: {
+    label: "Photos",
+    fields: [
+      { name: "title", label: "Title", type: "text", required: true },
+      { name: "caption", label: "Caption", type: "text" },
+    ],
+    sub: (x) => x.caption || "",
+  },
   letters: {
     label: "Letters",
     fields: [
@@ -52,6 +61,10 @@ const msg = document.querySelector("#msg");
 
 let current = "photos";
 let editing = null; // the item being edited, or null when adding
+
+function sectionPath(section = current) {
+  return sections[section].endpoint || "/" + section;
+}
 
 function say(text, ok = false) {
   msg.textContent = text;
@@ -287,8 +300,8 @@ form.addEventListener("submit", async (e) => {
 
     } else {
       await api(editing
-        ? `/${current}/${editing._id}`
-        : `/${current}`, {
+        ? `${sectionPath()}/${editing._id}`
+        : sectionPath(), {
         method: editing ? "PUT" : "POST",
         body: JSON.stringify(body)
       });
@@ -311,7 +324,7 @@ form.addEventListener("submit", async (e) => {
 async function renderList() {
   showStatus(listMount, "Loading…");
   try {
-    const items = await api("/" + current);
+    const items = await api(sectionPath());
     if (!items.length) return showStatus(listMount, "Nothing yet.");
     const s = sections[current];
 
@@ -328,7 +341,7 @@ async function renderList() {
       del.addEventListener("click", async () => {
         if (!confirm("Delete \"" + (item.title || item.name) + "\"? This can't be undone.")) return;
         try {
-          await api(`/${current}/${item._id}`, { method: "DELETE" });
+          await api(`${sectionPath()}/${item._id}`, { method: "DELETE" });
           say("Deleted.", true);
           if (editing && editing._id === item._id) editing = null;
           renderAll();
