@@ -61,6 +61,7 @@ async function setupNotifications() {
     letters: "Letters",
     favorites: "Favorites",
     music: "Music",
+    "xtra-special": "Xtra Special",
   };
   const actionLabels = {
     added: "New in",
@@ -132,6 +133,7 @@ async function setupNotifications() {
     ["/letters", "Letters"],
     ["/favorites", "Favorites"],
     ["/music", "Music"],
+    ["/xtra-special", "Xtra Special"],
   ];
 
   const nav = el("nav", { class: "nav", "aria-label": "Main navigation" });

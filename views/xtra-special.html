@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Xtra Special • KeiGlow</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div id="nav"></div>
+  <main class="container xtra-page">
+    <header class="page-head">
+      <p class="eyebrow">A little surprise, just for you</p>
+      <h1>Xtra Special</h1>
+      <p>There’s something waiting inside. Tap the envelope to open it.</p>
+    </header>
+
+    <section class="xtra-stage" aria-label="Special letter">
+      <button class="xtra-envelope" id="envelope" type="button" aria-label="Open the special letter" aria-expanded="false">
+        <span class="envelope-letter" aria-hidden="true"></span>
+        <span class="envelope-flap" aria-hidden="true"></span>
+        <span class="envelope-front" aria-hidden="true"></span>
+        <span class="envelope-heart" aria-hidden="true">♥</span>
+      </button>
+      <p class="envelope-hint">Click to open</p>
+    </section>
+    <p class="status error" id="xtra-status" role="status" hidden></p>
+
+    <section class="xtra-letter" id="letter" hidden aria-live="polite">
+      <article class="xtra-paper">
+        <p class="eyebrow">With love</p>
+        <h2 id="letter-title"></h2>
+        <div class="xtra-letter-body" id="letter-body"></div>
+        <div class="xtra-media" id="letter-media"></div>
+        <figure class="xtra-drawing" id="letter-drawing" hidden>
+          <img alt="A drawing made especially for you">
+          <figcaption>A little drawing, made with love.</figcaption>
+        </figure>
+      </article>
+      <div class="xtra-actions">
+        <button class="btn btn-ghost" id="close-letter" type="button">Close letter</button>
+        <button class="btn" id="edit-letter" type="button" hidden>Edit letter</button>
+      </div>
+    </section>
+
+    <section class="xtra-editor admin-card" id="editor" hidden>
+      <h2>Edit your Xtra Special</h2>
+      <p class="xtra-editor-intro">Changes are visible to everyone signed in. Your letter, media, and drawing are optional.</p>
+      <form class="form" id="editor-form">
+        <div class="field">
+          <label for="xtra-title">Letter title</label>
+          <input id="xtra-title" type="text" maxlength="120" required>
+        </div>
+        <div class="field">
+          <label for="xtra-body">Letter</label>
+          <textarea id="xtra-body" rows="8" maxlength="20000" placeholder="Write something from the heart..."></textarea>
+        </div>
+        <div class="field">
+          <label for="xtra-files">Add images or videos</label>
+          <input id="xtra-files" type="file" accept="image/jpeg,image/png,image/webp,image/gif,video/mp4,video/quicktime,video/webm" multiple>
+          <small class="file-hint">Up to 10 files total · JPG, PNG, WebP, GIF, MP4, MOV, or WebM · max 25 MB each</small>
+          <div class="xtra-media-list" id="editor-media"></div>
+        </div>
+        <div class="field">
+          <label>Draw something (optional)</label>
+          <div class="paint-toolbar">
+            <label for="brush-color">Color</label>
+            <input id="brush-color" type="color" value="#5b2a96">
+            <label for="brush-size">Brush</label>
+            <input id="brush-size" type="range" min="1" max="40" value="6">
+            <button class="mini" id="eraser" type="button" aria-pressed="false">Eraser</button>
+            <button class="mini" id="clear-drawing" type="button">Clear</button>
+          </div>
+          <canvas class="paint-canvas" id="paint-canvas" width="900" height="480" aria-label="Drawing canvas"></canvas>
+          <small class="file-hint">Draw with your mouse, finger, or stylus. Your drawing will be included with the letter.</small>
+        </div>
+        <p class="form-message" id="editor-message" role="status" aria-live="polite"></p>
+        <div class="xtra-editor-actions">
+          <button class="btn" id="save-letter" type="submit">Save changes</button>
+          <button class="btn btn-ghost" id="cancel-edit" type="button">Cancel</button>
+        </div>
+      </form>
+    </section>
+  </main>
+  <script src="/js/app.js"></script>
+  <script src="/js/xtra-special.js"></script>
+</body>
+</html>

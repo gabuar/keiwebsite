@@ -37,6 +37,7 @@ app.use("/api/auth", require("./src/routes/auth"));
 
 app.use("/api/photos/upload", require("./src/routes/upload"));
 app.use("/api/photos", crud(Photo, { section: "gallery" }));
+app.use("/api/xtra-special", require("./src/routes/xtraSpecial"));
 app.use("/api/music", require("./src/routes/music"));
 app.use("/api/favorites", crud(Favorite, {
   sort: { category: 1, name: 1 },
@@ -57,6 +58,7 @@ app.get("/gallery", pageAuth, page("gallery.html"));
 app.get("/letters", pageAuth, page("letters.html"));
 app.get("/favorites", pageAuth, page("favorites.html"));
 app.get("/music", pageAuth, page("music.html"));
+app.get("/xtra-special", pageAuth, page("xtra-special.html"));
 app.get("/admin", pageAdmin, page("admin.html"));
 
 // Public files
