@@ -3,6 +3,7 @@ const multer = require("multer");
 const cloudinary = require("../config/cloudinary");
 const XtraSpecial = require("../models/XtraSpecial");
 const { requireAuth, requireAdmin } = require("../middleware/auth");
+const createNotification = require("../utils/createNotification");
 
 const router = express.Router();
 const maxFileSize = 25 * 1024 * 1024;
@@ -138,6 +139,7 @@ router.put("/", requireAdmin, async (req, res) => {
     { $set: { title: title.trim(), body, media, drawing } },
     { new: true, upsert: true, runValidators: true, setDefaultsOnInsert: true }
   );
+  await createNotification("xtra-special", "updated", page.title);
   res.json(page);
 });
 

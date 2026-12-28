@@ -1,0 +1,25 @@
+name: Check scheduled push notifications
+
+on:
+  schedule:
+    - cron: "2-59/5 * * * *"
+  workflow_dispatch:
+
+jobs:
+  check-scheduled-push:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Trigger Render scheduled push check
+        env:
+          RENDER_APP_URL: ${{ secrets.RENDER_APP_URL }}
+          PUSH_CRON_SECRET: ${{ secrets.PUSH_CRON_SECRET }}
+        run: |
+          set -eu
+          test -n "$RENDER_APP_URL"
+          test -n "$PUSH_CRON_SECRET"
+          curl --fail-with-body --silent --show-error \
+            --max-time 150 \
+            --request POST \
+            --header "Authorization: Bearer $PUSH_CRON_SECRET" \
+            "${RENDER_APP_URL%/}/api/push/check-scheduled"

@@ -25,6 +25,8 @@ app.use(helmet({
       fontSrc: ["'self'", "https://fonts.gstatic.com"],
       imgSrc: ["'self'", "data:", "https:"],
       mediaSrc: ["'self'", "https:"],
+      manifestSrc: ["'self'"],
+      workerSrc: ["'self'"],
       frameSrc: ["'self'", "https://open.spotify.com", "https://www.youtube-nocookie.com"],
       upgradeInsecureRequests: null,
     },
@@ -34,6 +36,7 @@ app.use(express.json());
 app.use(cookieParser());
 
 app.use("/api/auth", require("./src/routes/auth"));
+app.use("/api/push", require("./src/routes/push"));
 
 app.use("/api/photos/upload", require("./src/routes/upload"));
 app.use("/api/photos", crud(Photo, { section: "gallery" }));

@@ -144,6 +144,27 @@ h1, h2, h3 { font-family: "Playfair Display", serif; letter-spacing: -0.03em; li
 .notification-dismiss:disabled { opacity: 0.55; cursor: wait; }
 .notification-error, .notification-load-error { color: #b3261e; }
 .notification-error:empty { display: none; }
+.push-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 0;
+}
+.push-toggle {
+  padding: 9px 14px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.push-toggle:hover { background: var(--purple); }
+.push-toggle:focus-visible { outline: 3px solid var(--ring); outline-offset: 2px; }
+.push-toggle:disabled { opacity: 0.6; cursor: wait; }
+.push-status { margin: 0; color: var(--muted); font-size: 0.9rem; }
 
 /* ---------- Home ---------- */
 .hero { padding: 70px 0 50px; max-width: 640px; }

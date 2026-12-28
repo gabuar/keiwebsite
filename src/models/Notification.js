@@ -1,9 +1,9 @@
 const mongoose = require("mongoose");
 
-module.exports = mongoose.model("Notification", new mongoose.Schema({
+const notificationSchema = new mongoose.Schema({
   section: {
     type: String,
-    enum: ["home", "gallery", "letters", "favorites", "music"],
+    enum: ["home", "gallery", "letters", "favorites", "music", "xtra-special"],
     required: true,
   },
   action: {
@@ -13,4 +13,16 @@ module.exports = mongoose.model("Notification", new mongoose.Schema({
   },
   title: { type: String, required: true, trim: true },
   visibleAt: { type: Date, default: Date.now },
-}, { timestamps: true }));
+  pushStatus: {
+    type: String,
+    enum: ["pending", "processing", "sent"],
+    default: "pending",
+  },
+  pushClaimedAt: Date,
+  pushSentAt: Date,
+  pushAttempts: { type: Number, default: 0 },
+}, { timestamps: true });
+
+notificationSchema.index({ pushStatus: 1, visibleAt: 1, pushClaimedAt: 1 });
+
+module.exports = mongoose.model("Notification", notificationSchema);
