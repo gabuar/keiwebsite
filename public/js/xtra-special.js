@@ -3,6 +3,7 @@ const letter = document.querySelector("#letter");
 const editor = document.querySelector("#editor");
 const editorForm = document.querySelector("#editor-form");
 const editorMessage = document.querySelector("#editor-message");
+const visibleAtInput = document.querySelector("#xtra-visible-at");
 const mediaInput = document.querySelector("#xtra-files");
 const mediaList = document.querySelector("#editor-media");
 const canvas = document.querySelector("#paint-canvas");
@@ -47,6 +48,31 @@ function renderContent() {
 function showEditorMessage(text, success = false) {
   editorMessage.textContent = text;
   editorMessage.classList.toggle("success", success);
+}
+
+function toLocalInput(value) {
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return "";
+  date.setMinutes(date.getMinutes() - date.getTimezoneOffset());
+  return date.toISOString().slice(0, 16);
+}
+
+function openEditor() {
+  editor.hidden = false;
+  document.querySelector("#xtra-title").value = content.title || defaultTitle;
+  document.querySelector("#xtra-body").value = content.body || "";
+  visibleAtInput.value = content.visibleAt ? toLocalInput(content.visibleAt) : "";
+  document.querySelector("#editor h2").textContent = content.exists
+    ? "Edit your Xtra Special"
+    : "Create your Xtra Special";
+  document.querySelector("#save-letter").textContent = content.exists ? "Save changes" : "Create letter";
+  editMedia = [...(content.media || [])];
+  pendingMedia = [];
+  mediaInput.value = "";
+  showEditorMessage("");
+  renderEditorMedia();
+  resetDrawing();
+  editor.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
 function resetDrawing() {
@@ -156,17 +182,10 @@ document.querySelector("#close-letter").addEventListener("click", () => {
 });
 
 document.querySelector("#edit-letter").addEventListener("click", () => {
-  editor.hidden = false;
-  document.querySelector("#xtra-title").value = content.title || defaultTitle;
-  document.querySelector("#xtra-body").value = content.body || "";
-  editMedia = [...content.media];
-  pendingMedia = [];
-  mediaInput.value = "";
-  showEditorMessage("");
-  renderEditorMedia();
-  resetDrawing();
-  editor.scrollIntoView({ behavior: "smooth", block: "start" });
+  openEditor();
 });
+
+document.querySelector("#manage-letter").addEventListener("click", openEditor);
 
 document.querySelector("#cancel-edit").addEventListener("click", () => {
   editor.hidden = true;
@@ -244,6 +263,7 @@ editorForm.addEventListener("submit", async (event) => {
         body,
         media: [...editMedia, ...uploaded.media],
         drawing,
+        visibleAt: visibleAtInput.value ? new Date(visibleAtInput.value).toISOString() : null,
       }),
     });
 
@@ -252,6 +272,10 @@ editorForm.addEventListener("submit", async (event) => {
     pendingMedia = [];
     mediaInput.value = "";
     editor.hidden = true;
+    document.querySelector("#manage-letter").textContent = "Edit Xtra Special";
+    document.querySelector("#xtra-stage").hidden = false;
+    document.querySelector("#xtra-status").hidden = true;
+    envelope.disabled = false;
     renderContent();
     showEditorMessage("");
   } catch (error) {
@@ -267,10 +291,28 @@ editorForm.addEventListener("submit", async (event) => {
       api("/xtra-special"),
       api("/auth/me"),
     ]);
-    content = page;
     isAdmin = auth.user && auth.user.role === "admin";
-    document.querySelector("#edit-letter").hidden = !isAdmin;
-    renderContent();
+    const manageButton = document.querySelector("#manage-letter");
+    manageButton.hidden = !isAdmin;
+
+    if (page.available) {
+      content = page;
+      document.querySelector("#edit-letter").hidden = !isAdmin;
+      manageButton.textContent = page.exists ? "Edit Xtra Special" : "Create Xtra Special";
+      renderContent();
+    } else {
+      document.querySelector("#xtra-stage").hidden = true;
+      envelope.disabled = true;
+      if (isAdmin) {
+        manageButton.textContent = "Create Xtra Special";
+      } else {
+        const status = document.querySelector("#xtra-status");
+        status.textContent = page.visibleAt
+          ? `This letter will be available on ${new Date(page.visibleAt).toLocaleString()}.`
+          : "A special letter hasn't been shared yet.";
+        status.hidden = false;
+      }
+    }
   } catch (error) {
     const status = document.querySelector("#xtra-status");
     status.textContent = "Couldn't load the letter. " + error.message;

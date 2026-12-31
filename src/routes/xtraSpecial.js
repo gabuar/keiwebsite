@@ -86,12 +86,13 @@ router.use(requireAuth);
 
 router.get("/", async (req, res) => {
   const page = await XtraSpecial.findOne({ key: "main" }).lean();
-  res.json(page || {
-    title: "A little something for you",
-    body: "",
-    media: [],
-    drawing: null,
-  });
+  if (!page) return res.json({ available: false, exists: false });
+
+  const visibleAt = page.visibleAt || page.createdAt || new Date(0);
+  if (req.role !== "admin" && visibleAt > new Date()) {
+    return res.json({ available: false, visibleAt });
+  }
+  res.json({ ...page, available: true, exists: true });
 });
 
 router.post("/upload", requireAdmin, parseUploads, async (req, res, next) => {
@@ -120,7 +121,7 @@ router.post("/upload", requireAdmin, parseUploads, async (req, res, next) => {
 });
 
 router.put("/", requireAdmin, async (req, res) => {
-  const { title, body, media, drawing } = req.body;
+  const { title, body, media, drawing, visibleAt } = req.body;
   if (typeof title !== "string" || !title.trim() || title.trim().length > 120) {
     return res.status(400).json({ error: "Enter a title of 1 to 120 characters." });
   }
@@ -134,13 +135,22 @@ router.put("/", requireAdmin, async (req, res) => {
     return res.status(400).json({ error: "The drawing must be a valid uploaded image." });
   }
 
+  let scheduledAt = new Date();
+  if (visibleAt !== undefined && visibleAt !== null && visibleAt !== "") {
+    if (typeof visibleAt !== "string" || Number.isNaN(Date.parse(visibleAt))) {
+      return res.status(400).json({ error: "Choose a valid date and time for the letter." });
+    }
+    scheduledAt = new Date(visibleAt);
+  }
+
+  const existing = await XtraSpecial.exists({ key: "main" });
   const page = await XtraSpecial.findOneAndUpdate(
     { key: "main" },
-    { $set: { title: title.trim(), body, media, drawing } },
+    { $set: { title: title.trim(), body, media, drawing, visibleAt: scheduledAt } },
     { new: true, upsert: true, runValidators: true, setDefaultsOnInsert: true }
   );
-  await createNotification("xtra-special", "updated", page.title);
-  res.json(page);
+  await createNotification("xtra-special", existing ? "updated" : "added", page.title, page.visibleAt);
+  res.json({ ...page.toObject(), available: true, exists: true });
 });
 
 module.exports = router;

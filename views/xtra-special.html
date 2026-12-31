@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#7c3aed">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <link rel="manifest" href="/manifest.webmanifest">
-  <link rel="apple-touch-icon" href="/icons/icon-192.png">
+  <link rel="apple-touch-icon" href="/icons/keiglow-192.png">
   <title>Xtra Special • KeiGlow</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -20,9 +20,10 @@
       <p class="eyebrow">A little surprise, just for you</p>
       <h1>Xtra Special</h1>
       <p>There’s something waiting inside. Tap the envelope to open it.</p>
+      <button class="btn admin-xtra-button" id="manage-letter" type="button" hidden>Create Xtra Special</button>
     </header>
 
-    <section class="xtra-stage" aria-label="Special letter">
+    <section class="xtra-stage" id="xtra-stage" aria-label="Special letter">
       <button class="xtra-envelope" id="envelope" type="button" aria-label="Open the special letter" aria-expanded="false">
         <span class="envelope-letter" aria-hidden="true"></span>
         <span class="envelope-flap" aria-hidden="true"></span>
@@ -31,7 +32,7 @@
       </button>
       <p class="envelope-hint">Click to open</p>
     </section>
-    <p class="status error" id="xtra-status" role="status" hidden></p>
+    <p class="status" id="xtra-status" role="status" hidden></p>
 
     <section class="xtra-letter" id="letter" hidden aria-live="polite">
       <article class="xtra-paper">
@@ -52,7 +53,7 @@
 
     <section class="xtra-editor admin-card" id="editor" hidden>
       <h2>Edit your Xtra Special</h2>
-      <p class="xtra-editor-intro">Changes are visible to everyone signed in. Your letter, media, and drawing are optional.</p>
+      <p class="xtra-editor-intro">Choose when viewers can see the letter. Your letter, media, and drawing are optional.</p>
       <form class="form" id="editor-form">
         <div class="field">
           <label for="xtra-title">Letter title</label>
@@ -61,6 +62,11 @@
         <div class="field">
           <label for="xtra-body">Letter</label>
           <textarea id="xtra-body" rows="8" maxlength="20000" placeholder="Write something from the heart..."></textarea>
+        </div>
+        <div class="field">
+          <label for="xtra-visible-at">Visible to viewers</label>
+          <input id="xtra-visible-at" type="datetime-local">
+          <small class="file-hint">Leave empty to make the letter visible immediately.</small>
         </div>
         <div class="field">
           <label for="xtra-files">Add images or videos</label>

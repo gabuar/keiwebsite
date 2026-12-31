@@ -19,7 +19,11 @@ jobs:
           test -n "$RENDER_APP_URL"
           test -n "$PUSH_CRON_SECRET"
           curl --fail-with-body --silent --show-error \
-            --max-time 150 \
+            --max-time 25 \
+            --retry 5 \
+            --retry-delay 5 \
+            --retry-max-time 120 \
+            --retry-all-errors \
             --request POST \
             --header "Authorization: Bearer $PUSH_CRON_SECRET" \
             "${RENDER_APP_URL%/}/api/push/check-scheduled"

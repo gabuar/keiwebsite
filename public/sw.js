@@ -10,8 +10,8 @@ self.addEventListener("push", (event) => {
 
   event.waitUntil(self.registration.showNotification(payload.title || "KeiGlow", {
     body: payload.body || "There's a new update for you.",
-    icon: "/icons/icon-192.png",
-    badge: "/icons/icon-192.png",
+    icon: "/icons/keiglow-192.png",
+    badge: "/icons/keiglow-192.png",
     tag: payload.tag || "keiglow-update",
     data: { url: payload.url || "/" },
   }));
