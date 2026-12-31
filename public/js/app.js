@@ -244,7 +244,7 @@ function decodeVapidKey(value) {
 
   const nav = el("nav", { class: "nav", "aria-label": "Main navigation" });
   const brand = el("a", { class: "brand", href: "/" },
-    el("img", { class: "brand-mark", src: "/icons/keiglow-192.png", alt: "" }),
+    el("span", { class: "brand-mark", text: "K" }),
     el("span", { text: "KeiGlow" })
   );
 

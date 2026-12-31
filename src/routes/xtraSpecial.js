@@ -1,5 +1,7 @@
+const { randomUUID } = require("node:crypto");
 const express = require("express");
 const multer = require("multer");
+const mongoose = require("mongoose");
 const cloudinary = require("../config/cloudinary");
 const XtraSpecial = require("../models/XtraSpecial");
 const { requireAuth, requireAdmin } = require("../middleware/auth");
@@ -85,14 +87,16 @@ function validAsset(asset, allowVideo = true) {
 router.use(requireAuth);
 
 router.get("/", async (req, res) => {
-  const page = await XtraSpecial.findOne({ key: "main" }).lean();
-  if (!page) return res.json({ available: false, exists: false });
-
-  const visibleAt = page.visibleAt || page.createdAt || new Date(0);
-  if (req.role !== "admin" && visibleAt > new Date()) {
-    return res.json({ available: false, visibleAt });
-  }
-  res.json({ ...page, available: true, exists: true });
+  const visibilityFilter = req.role === "admin"
+    ? {}
+    : {
+      $or: [
+        { visibleAt: { $lte: new Date() } },
+        { visibleAt: { $exists: false } },
+      ],
+    };
+  const letters = await XtraSpecial.find(visibilityFilter).sort({ createdAt: -1 }).lean();
+  res.json(letters);
 });
 
 router.post("/upload", requireAdmin, parseUploads, async (req, res, next) => {
@@ -120,8 +124,8 @@ router.post("/upload", requireAdmin, parseUploads, async (req, res, next) => {
   }
 });
 
-router.put("/", requireAdmin, async (req, res) => {
-  const { title, body, media, drawing, visibleAt } = req.body;
+function validateLetter(req, res, next) {
+  const { title, body, media, drawing, visibleAt } = req.body || {};
   if (typeof title !== "string" || !title.trim() || title.trim().length > 120) {
     return res.status(400).json({ error: "Enter a title of 1 to 120 characters." });
   }
@@ -143,14 +147,49 @@ router.put("/", requireAdmin, async (req, res) => {
     scheduledAt = new Date(visibleAt);
   }
 
-  const existing = await XtraSpecial.exists({ key: "main" });
+  req.letterInput = {
+    title: title.trim(),
+    body,
+    media,
+    drawing,
+    visibleAt: scheduledAt,
+  };
+  next();
+}
+
+async function notifySavedLetter(page, action) {
+  await createNotification("xtra-special", action, page.title, page.visibleAt);
+}
+
+router.post("/", requireAdmin, validateLetter, async (req, res) => {
+  const page = await XtraSpecial.create({
+    ...req.letterInput,
+    key: randomUUID(),
+  });
+  await notifySavedLetter(page, "added");
+  res.status(201).json(page);
+});
+
+router.put("/", requireAdmin, validateLetter, async (req, res) => {
   const page = await XtraSpecial.findOneAndUpdate(
     { key: "main" },
-    { $set: { title: title.trim(), body, media, drawing, visibleAt: scheduledAt } },
+    { $set: req.letterInput },
     { new: true, upsert: true, runValidators: true, setDefaultsOnInsert: true }
   );
-  await createNotification("xtra-special", existing ? "updated" : "added", page.title, page.visibleAt);
-  res.json({ ...page.toObject(), available: true, exists: true });
+  await notifySavedLetter(page, "updated");
+  res.json(page);
+});
+
+router.put("/:id", requireAdmin, validateLetter, async (req, res) => {
+  if (!mongoose.isValidObjectId(req.params.id)) return res.sendStatus(404);
+  const page = await XtraSpecial.findByIdAndUpdate(
+    req.params.id,
+    { $set: req.letterInput },
+    { new: true, runValidators: true }
+  );
+  if (!page) return res.sendStatus(404);
+  await notifySavedLetter(page, "updated");
+  res.json(page);
 });
 
 module.exports = router;
